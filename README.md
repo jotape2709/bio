@@ -10,11 +10,11 @@ O endereço desta página vai impresso no livro via QR code; os links internos p
 ## Estrutura
 
 ```
-index.html                 página completa (links no topo do arquivo)
+index.html                 página completa (links e a promoção no topo do arquivo)
 vercel.json                cache e cabeçalhos de segurança
 assets/fonts/              Latin Modern Roman em WOFF2 (subconjuntos) + licença GUST
 assets/vendor/             gsap-3.15.0.min.js
-assets/img/                favicon.svg, apple-touch-icon.png, og.jpg (prévia do WhatsApp)
+assets/img/                favicon.svg, apple-touch-icon.png, og.jpg, capa.webp
 ```
 
 ## Editar os links
@@ -25,17 +25,43 @@ do botão; o atributo `data-link` só identifica qual botão é qual:
 
 | data-link   | Destino                                   |
 |-------------|-------------------------------------------|
+| whatsapp    | Comunidade no WhatsApp (onde fica o cupom). Sem utm: não altere o convite. |
 | ebook       | Checkout do e-book na Hotmart             |
 | fisico      | Livro físico na loja UICLAP               |
-| whatsapp    | Grupo do WhatsApp (onde fica o cupom)     |
+| capa, livro | Página do livro no site (capa e sumário)  |
 | site        | Site jotape.exp                           |
-| livro, aula, kit, laboratorio | Páginas do site         |
+| aula-lancamento, aula-seno, aula | Prévias do acervo        |
+| kit, laboratorio, clube | Páginas do site                 |
 | uiclap      | Perfil do autor na UICLAP                 |
 | tiktok      | TikTok (@jotape.qed), seção "nas redes"   |
 | youtube     | YouTube Shorts (@jotape-exp)              |
 | instagram   | Instagram (@jotape.exp)                   |
 
-Quando o cupom do livro físico acabar, troque o texto do botão `whatsapp`.
+Links com `data-track` (Hotmart, UICLAP e o site) ganham `utm_source`, `utm_medium`,
+`utm_campaign=ler-antes`, `utm_content` (o data-link) e `ref`. A origem é `bio`,
+salvo se a página foi aberta com `?ref=reddit` (ou `utm_source`) ou se o navegador
+informar que a pessoa veio do Reddit, Instagram, X, TikTok, YouTube ou WhatsApp.
+Para um post no Reddit em que o aplicativo não manda referrer, use
+`https://ler-antes.vercel.app/?ref=reddit`.
+
+## Promoção de fim de ano
+
+O cupom do livro físico continua o mesmo de antes: de R$ 60 por R$ 40, e o código
+só existe no grupo do WhatsApp. A faixa vale até 31/12/2026 e some sozinha depois
+disso (o `<html>` recebe a classe `promo-ended` antes da pintura).
+
+Edite só o objeto `JOTAPE_PROMO` no `<head>` de `index.html`:
+
+- `endsAt` — instante final, com fuso `-03:00`
+- `shelfPrice` — preço cheio na UICLAP
+- `promoPrice` — preço com o cupom; `""` esconde o valor e mantém a faixa
+- `ebookPrice` — PDF na Hotmart (fora da promoção)
+- `couponCode` — deixe `""`. Não invente um código. Se um dia o código for público, escreva-o aqui.
+
+O HTML repete esses textos para funcionar sem JavaScript. Se mudar um preço, mude o objeto e o texto marcado com `data-promo-*` / `data-price`.
+
+A página do livro em `jotape-exp.vercel.app/livros` é outro repositório
+(`jotape2709/jotape.exp`, em `lib/brand.ts`). O "até 29/10" de lá não se edita neste projeto.
 
 ## Publicar na Vercel
 
@@ -61,7 +87,8 @@ Sem isso, a prévia do link no WhatsApp fica sem imagem.
 
 - **Entrada:** a figura se constrói como uma prova sem palavras (contorno → a² → 2ab → b²), com
   cada termo de (a + b)² = a² + 2ab + b² surgindo junto da peça. O título entra por linhas
-  mascaradas, o lema é "escrito" da esquerda para a direita, botões e sumário sobem em sequência.
+  mascaradas, o lema é "escrito" da esquerda para a direita, a faixa, a capa, os botões e o sumário sobem em sequência.
+- **Fundo:** um arco de círculo no canto e, no desktop, uma parábola baixa na página da esquerda. Some com "reduzir movimento".
 - **Leitura da figura:** tocar no quadrado separa as peças e lê a identidade em voz alta, por escrito:
   cada trecho ("a ao quadrado", "dois a b"…) acende a peça e o termo correspondentes.
 - Só `transform`, `opacity`, `clip-path` e `stroke-dashoffset` são animados (GPU, sem reflow).
@@ -71,15 +98,15 @@ Sem isso, a prévia do link no WhatsApp fica sem imagem.
 
 ## Desempenho e acessibilidade
 
-Medido localmente com Lighthouse (mobile, 4G simulado): Performance 98, Acessibilidade 100,
-Boas práticas 100, SEO 100, CLS 0, sem violações no axe-core.
+Um único `index.html`, sem build e sem pedido a terceiros. A capa (`assets/img/capa.webp`) pesa cerca de 10 KB.
 
-- Cerca de 105 KB transferidos (com compressão); fontes e GSAP com cache de 1 ano (`immutable`).
-- Fontes auto-hospedadas e pré-carregadas: nenhuma requisição a terceiros.
+- Fontes e GSAP com cache de 1 ano (`immutable`).
   Se um dia trocar um arquivo em `assets/fonts` ou `assets/vendor`, **mude o nome do arquivo**
   (o cache longo manteria a versão antiga nos navegadores).
-- Contraste AA em todos os textos, foco visível, alvos de toque com 56 px ou mais,
+- Contraste dos textos acima de 4.5:1 sobre o carvão (o dourado da promoção fica em 9.6:1).
+  Foco visível, botões com altura mínima de 66 px, link da promoção com 48 px,
   links externos com `rel="noopener"` e aviso "(abre em nova aba)" para leitores de tela.
+- Há um link "Ir para os links" no topo, visível ao focar.
 
 ## Créditos e licenças
 

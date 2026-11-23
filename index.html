@@ -3,21 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
 
 <!-- ==========================================================================
      LINKS: cada botão tem o endereço direto no próprio href (funciona sem JavaScript,
      inclusive no navegador interno do Instagram). Para trocar um link, edite o href
      do botão correspondente; o atributo data-link só identifica o botão.
+     data-track marca os links que recebem utm/ref (Hotmart, UICLAP e o site).
+     O convite do WhatsApp e as redes não recebem parâmetro: um query a mais
+     pode quebrar o convite.
+
+     PROMOÇÃO: edite só o objeto JOTAPE_PROMO, no script logo abaixo.
+     A faixa some sozinha depois de endsAt. O texto visível repete os mesmos
+     valores para funcionar sem JavaScript; se mudar um preço, mude os dois.
+
+     TRÁFEGO: quem abre esta página com ?ref=reddit (ou vindo de reddit.com)
+     faz os links rastreados saírem com utm_source=reddit. Sem origem, a origem
+     fica "bio" (QR do livro, Instagram sem referrer, acesso direto).
      ========================================================================== -->
 
 <title>Ler antes de calcular · João Pedro</title>
-<meta name="description" content="Ler antes de calcular, de João Pedro: a linguagem dos símbolos, da álgebra e da identidade matemática. Comunidade no WhatsApp, site, aulas e materiais.">
+<meta name="description" content="Ler antes de calcular, de João Pedro. Comunidade no WhatsApp, e-book, livro físico e aulas de matemática e física.">
 <meta name="author" content="João Pedro">
 <meta name="theme-color" content="#1B1A21">
 <meta name="color-scheme" content="dark">
 
 <!-- Endereço público desta página (o mesmo do QR code impresso).
-     Se o domínio mudar, troque-o nas 4 linhas abaixo. -->
+     Se o domínio mudar, troque-o nas linhas de canonical, og:url, og:image e twitter:image. -->
 <link rel="canonical" href="https://ler-antes.vercel.app/">
 <meta property="og:url" content="https://ler-antes.vercel.app/">
 <meta property="og:image" content="https://ler-antes.vercel.app/assets/img/og.jpg">
@@ -27,7 +39,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="jotape.exp">
 <meta property="og:title" content="Ler antes de calcular · João Pedro">
-<meta property="og:description" content="Ler antes de calcular. Entender antes de resolver. A linguagem dos símbolos, da álgebra e da identidade matemática.">
+<meta property="og:description" content="Ler antes de calcular. Entender antes de resolver. Comunidade, livro e aulas de matemática e física.">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,14 +47,93 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ler antes de calcular · João Pedro">
 <meta name="twitter:description" content="Ler antes de calcular. Entender antes de resolver.">
+<meta name="twitter:image:alt" content="Capa de Ler antes de calcular: o quadrado de (a + b) dividido em a², dois retângulos ab e b², em violeta e lilás sobre fundo escuro.">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<!-- Preços de prateleira (R$ 20 e R$ 60). A promoção não entra aqui, para a ficha não envelhecer. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Ler antes de calcular · João Pedro",
+  "url": "https://ler-antes.vercel.app/",
+  "inLanguage": "pt-BR",
+  "description": "Ler antes de calcular, de João Pedro. Comunidade no WhatsApp, e-book, livro físico e aulas de matemática e física.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "jotape.exp",
+    "url": "https://jotape-exp.vercel.app/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "João Pedro",
+    "alternateName": "jotape.exp",
+    "url": "https://www.instagram.com/jotape.exp/"
+  },
+  "about": {
+    "@type": "Book",
+    "name": "Ler antes de calcular",
+    "inLanguage": "pt-BR",
+    "url": "https://jotape-exp.vercel.app/livros",
+    "author": { "@type": "Person", "name": "João Pedro" },
+    "offers": [
+      {
+        "@type": "Offer",
+        "price": "20.00",
+        "priceCurrency": "BRL",
+        "url": "https://pay.hotmart.com/K108111994Y",
+        "availability": "https://schema.org/InStock",
+        "category": "e-book"
+      },
+      {
+        "@type": "Offer",
+        "price": "60.00",
+        "priceCurrency": "BRL",
+        "url": "https://loja.uiclap.com/titulo/ua210016",
+        "availability": "https://schema.org/InStock",
+        "category": "livro físico"
+      }
+    ]
+  }
+}
+</script>
 
 <link rel="preload" href="assets/fonts/lmroman17-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lmroman10-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lmroman10-italic.woff2" as="font" type="font/woff2" crossorigin>
 
+<script>
+  /* =====================================================================
+     PROMOÇÃO DE FIM DE ANO — edite só os valores entre aspas.
+     - endsAt: último instante em que a faixa aparece (horário de Brasília).
+       No segundo seguinte, a faixa e os preços promocionais somem sozinhos.
+     - shelfPrice: preço cheio do livro físico na UICLAP (já publicado: R$ 60).
+     - promoPrice: preço com o cupom do grupo (já publicado: R$ 40).
+       Deixe "" para manter a faixa até endsAt, sem anunciar um valor.
+     - ebookPrice: preço do PDF na Hotmart (já publicado: R$ 20). Não entra na promoção.
+     - couponCode: deixe "". O código nunca foi impresso nesta página;
+       ele continua saindo no WhatsApp. Se um dia houver um código público,
+       escreva-o aqui (não invente) que ele passa a aparecer na faixa.
+     O JavaScript copia estes valores para a página. O HTML repete o mesmo
+     texto como reserva sem JavaScript: mantenha os dois iguais.
+     ===================================================================== */
+  window.JOTAPE_PROMO = {
+    endsAt: "2026-12-31T23:59:59-03:00",
+    shelfPrice: "R$ 60",
+    promoPrice: "R$ 40",
+    ebookPrice: "R$ 20",
+    couponCode: ""
+  };
+  (function () {
+    var promo = window.JOTAPE_PROMO;
+    var end = promo && promo.endsAt ? Date.parse(promo.endsAt) : NaN;
+    if (!isNaN(end) && Date.now() > end) {
+      document.documentElement.classList.add("promo-ended");
+    }
+  })();
+</script>
 <script>
   /* Prepara a animação de entrada (não precisa editar).
      Sem movimento reduzido, os elementos começam ocultos e o GSAP os revela.
@@ -114,17 +205,38 @@
     outline-offset: 4px;
   }
 
+  ::selection { background: var(--violet); color: var(--ink); }
+
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
   }
+
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: 0;
+    z-index: 5;
+    transform: translateY(-120%);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 8px 12px;
+    text-decoration: none;
+  }
+  .skip:focus { transform: none; }
 
   .caps {
     font-family: var(--caps);
     letter-spacing: .2em;
   }
 
-  /* Luz de fundo discreta, atrás do motivo */
+  /* A promoção vale até endsAt. Depois, o <html> ganha .promo-ended
+     antes da primeira pintura e estes dois seletores trocam a faixa
+     pelo texto permanente. */
+  html.promo-ended [data-promo] { display: none !important; }
+  html:not(.promo-ended) [data-after-promo] { display: none !important; }
+
+  /* Luz e um diagrama bem fraco: círculo, eixos e uma parábola. */
   .glow {
     position: fixed;
     top: -28vmax;
@@ -135,6 +247,31 @@
     background: radial-gradient(closest-side, rgba(106, 70, 220, .16), rgba(106, 70, 220, 0));
     pointer-events: none;
     z-index: 0;
+  }
+
+  .field {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .field__circle {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -110px;
+    top: -70px;
+    opacity: .42;
+  }
+  .field__wave { display: none; }
+  .field__drift {
+    animation: field-drift 80s linear infinite;
+    will-change: transform;
+  }
+  @keyframes field-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, -28px, 0); }
   }
 
   /* ---------- Layout ---------- */
@@ -152,11 +289,11 @@
       max(var(--gutter), env(safe-area-inset-left));
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 28px;
   }
 
   /* ---------- Identidade (a + b)² ---------- */
-  .identity { margin-bottom: 28px; }
+  .identity { margin-bottom: 20px; }
 
   .identity__figure {
     appearance: none;
@@ -257,6 +394,12 @@
   .reading__text .caps { font-size: .875em; letter-spacing: .16em; color: var(--muted); margin-right: .35em; }
   .reading__text .w { display: inline-block; }
 
+  @media (max-width: 380px) {
+    .motif { width: 80px; height: 80px; }
+    .identity__figure { gap: 12px; }
+    .identity .eyebrow { letter-spacing: .12em; font-size: .75rem; }
+  }
+
   .on-pointer { display: none; }
   @media (hover: hover) and (pointer: fine) {
     .on-touch { display: none; }
@@ -268,7 +411,7 @@
     margin: 0;
     font-family: var(--display);
     font-weight: 400;
-    font-size: clamp(3rem, 14.5vw, 4.5rem);
+    font-size: clamp(2.65rem, 12vw, 4.5rem);
     line-height: .98;
     letter-spacing: -.012em;
     color: var(--ink);
@@ -282,7 +425,7 @@
   .title .line > span { display: block; }
 
   .subtitle {
-    margin: 16px 0 0;
+    margin: 14px 0 0;
     max-width: 36ch;
     font-size: 1.0625rem;
     line-height: 1.45;
@@ -290,15 +433,90 @@
   }
 
   .motto {
-    margin: 18px 0 0;
+    margin: 16px 0 0;
     font-style: italic;
-    font-size: clamp(1.1875rem, 5.2vw, 1.375rem);
+    font-size: clamp(1.125rem, 5vw, 1.375rem);
     line-height: 1.35;
     color: var(--lilac-ink);
   }
   .motto > span { display: block; width: fit-content; }
 
-  /* ---------- Botões principais ---------- */
+  /* ---------- Coluna de links ---------- */
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-width: 0;
+  }
+
+  /* ---------- Promoção: nota à margem, não um cartaz ---------- */
+  .promo {
+    margin: 0;
+    padding: 2px 0 2px 16px;
+    border-left: 2px solid var(--gold);
+    display: grid;
+    gap: 8px;
+  }
+  .promo__lead {
+    margin: 0;
+    max-width: 38ch;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .promo__now {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .promo__code {
+    margin: 0;
+    font-family: var(--caps);
+    font-size: .8125rem;
+    letter-spacing: .16em;
+    color: var(--gold);
+  }
+  .promo__code code {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .promo__go {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    width: fit-content;
+    color: var(--gold);
+    font-style: italic;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .promo__go:hover,
+  .promo__go:focus-visible { color: var(--ink); }
+
+  .launch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-family: var(--caps);
+    font-size: .8125rem;
+    font-weight: 400;
+    letter-spacing: .22em;
+    line-height: 1.2;
+    color: var(--gold);
+  }
+  .launch__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(242, 184, 75, .18);
+  }
+
+  /* ---------- Botões ---------- */
   .actions {
     list-style: none;
     margin: 0;
@@ -338,29 +556,6 @@
   .btn:active { transform: scale(.985); }
 
   .btn--primary { background: var(--violet); border-color: var(--violet); }
-  .btn--coupon { border-color: var(--gold); }
-  .btn--coupon .btn__icon,
-  .btn--coupon .btn__note { color: var(--gold); }
-  .btn--coupon:hover .btn__note,
-  .btn--coupon:focus-visible .btn__note { color: var(--ink-2); }
-
-  .launch {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 14px;
-    font-family: var(--caps);
-    font-size: .8125rem;
-    letter-spacing: .22em;
-    color: var(--gold);
-  }
-  .launch__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 0 4px rgba(242, 184, 75, .18);
-  }
   .btn--primary::before { background: var(--violet-deep); }
 
   .btn__icon {
@@ -401,8 +596,49 @@
   .btn:hover .arrow,
   .btn:focus-visible .arrow { transform: translate(2px, -2px); }
 
-  /* ---------- Sumário ---------- */
-  .toc-wrap { margin-top: 44px; }
+  /* ---------- Livro ---------- */
+  .book {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 14px;
+    align-items: center;
+  }
+  .book__coverlink {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .book__cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 795 / 1124;
+    border: 1px solid rgba(139, 108, 240, .75);
+    box-shadow: 6px 7px 0 rgba(106, 70, 220, .32);
+    transition: transform .45s var(--ease);
+  }
+  .book__coverlink:hover .book__cover,
+  .book__coverlink:focus-visible .book__cover { transform: translate(2px, -2px); }
+  .book__copy { grid-column: 2; grid-row: 1; min-width: 0; }
+  .book .eyebrow { margin: 0; }
+  .book__lead {
+    margin: 8px 0 0;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .book__buy { grid-column: 1 / -1; grid-row: 2; }
+
+  .inline-link {
+    color: var(--lilac-ink);
+    text-underline-offset: .18em;
+  }
+  .inline-link:hover,
+  .inline-link:focus-visible { color: var(--lilac); }
+
+  /* ---------- Sumário e aulas ---------- */
   .toc-head { margin: 0; }
   .toc-head .eyebrow { margin: 0; }
   .rule {
@@ -410,6 +646,14 @@
     margin-top: 10px;
     background: var(--rule);
     transform-origin: left center;
+  }
+  .section-lead {
+    margin: 12px 0 0;
+    max-width: 42ch;
+    color: var(--muted);
+    font-style: italic;
+    font-size: .9375rem;
+    line-height: 1.45;
   }
 
   .toc {
@@ -421,7 +665,7 @@
   .toc__link {
     position: relative;
     display: grid;
-    grid-template-columns: 1.4em 1fr;
+    grid-template-columns: 2.2em 1fr;
     column-gap: 12px;
     padding: 12px 0;
     color: var(--ink);
@@ -473,8 +717,6 @@
   .toc__link:focus-visible .toc__arrow { color: var(--lilac); transform: translate(2px, -2px); }
   .toc__link:active .toc__title { color: var(--lilac); }
 
-  /* ---------- Nas redes: mesma régua do sumário, mas sem número (não são capítulos) ---------- */
-  .toc-wrap + .toc-wrap { margin-top: 40px; }
   .toc__glyph {
     display: grid;
     place-items: start center;
@@ -520,8 +762,6 @@
   }
   .jx i + i { font-size: .6em; position: relative; top: -.66em; margin-left: .03em; }
 
-  .noscript { margin: 0; color: var(--muted); font-style: italic; }
-
   /* ---------- Desktop: página dupla, como um livro aberto ---------- */
   @media (min-width: 960px) {
     .page {
@@ -531,7 +771,7 @@
       grid-template-rows: 1fr auto;
       column-gap: clamp(56px, 8vw, 128px);
       row-gap: 64px;
-      align-items: center;
+      align-items: start;
       padding-top: max(72px, 9vh);
     }
     .hero { grid-column: 1; }
@@ -540,7 +780,18 @@
     .motif { width: 128px; height: 128px; }
     .title { font-size: clamp(4.5rem, 6.6vw, 6.25rem); }
     .subtitle { font-size: 1.1875rem; }
+    .book { grid-template-columns: 128px minmax(0, 1fr); }
     .glow { top: -30vmax; left: -18vmax; }
+    .field__circle { width: 380px; height: 380px; right: -90px; top: -150px; opacity: .32; }
+    .field__wave {
+      display: block;
+      position: absolute;
+      left: 5%;
+      top: 62%;
+      width: min(38vw, 480px);
+      height: auto;
+      opacity: .4;
+    }
   }
 
   /* ---------- Estado inicial da animação (só com JS e sem movimento reduzido) ---------- */
@@ -549,13 +800,26 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       transition-duration: .01ms !important;
+      transition-delay: 0s !important;
       animation-duration: .01ms !important;
     }
+    .field__drift { animation: none !important; }
   }
 </style>
 </head>
 
 <body>
+<a class="skip" href="#conteudo">Ir para os links</a>
+
+<div class="field" aria-hidden="true" data-intro>
+  <svg class="field__circle field__drift" viewBox="0 0 200 200" fill="none">
+    <circle cx="100" cy="100" r="78" stroke="#8B6CF0" stroke-width="1.25"/>
+    <path d="M100 18V182M18 100H182" stroke="#8B6CF0" stroke-width="1"/>
+  </svg>
+  <svg class="field__wave" viewBox="0 0 480 160" fill="none">
+    <path d="M0 120C70 40 150 40 210 88C280 146 360 100 480 28" stroke="#D9CFFD" stroke-width="1.5"/>
+  </svg>
+</div>
 <div class="glow" aria-hidden="true" data-intro></div>
 
 <div class="page">
@@ -613,52 +877,30 @@
     <p class="motto"><span data-intro>Ler antes de calcular.</span><span data-intro>Entender antes de resolver.</span></p>
   </header>
 
-  <main class="links">
-    <p class="launch" data-intro><span class="launch__dot" aria-hidden="true"></span>já disponível</p>
+  <main class="links" id="conteudo">
+    <aside class="promo" data-promo aria-labelledby="promo-title">
+      <h2 class="launch" id="promo-title" data-intro><span class="launch__dot" aria-hidden="true"></span>promoção de fim de ano</h2>
+      <p class="promo__lead" data-intro>
+        <span data-promo-prices>O livro físico sai de <span data-promo-from data-price="shelf">R$ 60</span> por <span class="promo__now" data-promo-to>R$ 40</span>, com o cupom do grupo, até <time data-promo-date datetime="2026-12-31">31/12</time>.</span>
+        <span data-promo-noprice hidden>A promoção de fim de ano do livro físico está no grupo, até <time data-promo-date datetime="2026-12-31">31/12</time>.</span>
+      </p>
+      <p class="promo__code" data-promo-code hidden>Cupom <code data-promo-code-value></code></p>
+      <a class="promo__go" href="https://chat.whatsapp.com/LxESgH3EsjYCQ4aeIZzrXB" data-link="whatsapp" data-intro target="_blank" rel="noopener">Pegar o cupom no grupo<span class="sr-only"> (abre em nova aba)</span></a>
+    </aside>
+
+    <p class="launch" data-after-promo data-intro><span class="launch__dot" aria-hidden="true"></span>já disponível</p>
 
     <nav aria-label="Links principais">
       <ul class="actions">
         <li data-intro>
-          <a class="btn btn--primary" href="https://pay.hotmart.com/K108111994Y" data-link="ebook" target="_blank" rel="noopener">
-            <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M9 6.5h6M9 10h6M9 13.5h4"/></svg></span>
-            <span class="btn__body">
-              <span class="btn__label">Comprar o e-book</span>
-              <span class="btn__note">PDF pela Hotmart · R$ 20</span>
-            </span>
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
-            <span class="sr-only">(abre em nova aba)</span>
-          </a>
-        </li>
-        <li data-intro>
-          <a class="btn" href="https://loja.uiclap.com/titulo/ua210016" data-link="fisico" target="_blank" rel="noopener">
-            <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></span>
-            <span class="btn__body">
-              <span class="btn__label">Comprar o livro físico</span>
-              <span class="btn__note">na UICLAP · R$ 60</span>
-            </span>
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
-            <span class="sr-only">(abre em nova aba)</span>
-          </a>
-        </li>
-        <li data-intro>
-          <a class="btn btn--coupon" href="https://chat.whatsapp.com/LxESgH3EsjYCQ4aeIZzrXB" data-link="whatsapp" target="_blank" rel="noopener">
+          <a class="btn btn--primary" href="https://chat.whatsapp.com/LxESgH3EsjYCQ4aeIZzrXB" data-link="whatsapp" target="_blank" rel="noopener">
             <span class="btn__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.45L3.5 20.5l1.55-4.3A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>
             </span>
             <span class="btn__body">
-              <span class="btn__label">Cupom no grupo do WhatsApp</span>
-              <span class="btn__note">livro físico de R$ 60 por R$ 40 · até 29/10</span>
-            </span>
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
-            <span class="sr-only">(abre em nova aba)</span>
-          </a>
-        </li>
-        <li data-intro>
-          <a class="btn" href="https://jotape-exp.vercel.app/" data-link="site" target="_blank" rel="noopener">
-            <span class="btn__icon" aria-hidden="true"><span class="btn__mark"><i>j</i><i>x</i></span></span>
-            <span class="btn__body">
-              <span class="btn__label">Site</span>
-              <span class="btn__note">matemática e física em movimento</span>
+              <span class="btn__label">Comunidade no WhatsApp</span>
+              <span class="btn__note" data-promo>gratuita · cupom de fim de ano</span>
+              <span class="btn__note" data-after-promo>gratuita · novidades, aulas e bastidores</span>
             </span>
             <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
             <span class="sr-only">(abre em nova aba)</span>
@@ -667,6 +909,99 @@
       </ul>
     </nav>
 
+    <section class="book" aria-labelledby="edicoes">
+      <a class="book__coverlink" href="https://jotape-exp.vercel.app/livros" data-link="capa" data-track data-intro target="_blank" rel="noopener">
+        <img class="book__cover" src="assets/img/capa.webp" width="795" height="1124" alt="Capa de Ler antes de calcular, de João Pedro." decoding="async">
+        <span class="sr-only">Ver as partes e a amostra (abre em nova aba)</span>
+      </a>
+      <div class="book__copy" data-intro>
+        <h2 class="eyebrow" id="edicoes">edições</h2>
+        <p class="book__lead">Antes da primeira conta, existe uma leitura.</p>
+      </div>
+      <!--
+        Lugar reservado para uma oferta nova, quando ela existir de verdade.
+        Não publique preço, cupom ou produto daqui sem um link real.
+      -->
+      <ul class="actions book__buy">
+        <li data-intro>
+          <a class="btn" href="https://pay.hotmart.com/K108111994Y" data-link="ebook" data-track target="_blank" rel="noopener">
+            <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M9 6.5h6M9 10h6M9 13.5h4"/></svg></span>
+            <span class="btn__body">
+              <span class="btn__label">Comprar o e-book</span>
+              <span class="btn__note">PDF pela Hotmart · <span data-price="ebook">R$ 20</span></span>
+            </span>
+            <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
+        </li>
+        <li data-intro>
+          <a class="btn" href="https://loja.uiclap.com/titulo/ua210016" data-link="fisico" data-track target="_blank" rel="noopener">
+            <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></span>
+            <span class="btn__body">
+              <span class="btn__label">Comprar o livro físico</span>
+              <span class="btn__note"><span data-price="shelf">R$ 60</span> na UICLAP<span data-promo data-promo-price-mention> · cupom do grupo: <span data-promo-to>R$ 40</span> até <time data-promo-date datetime="2026-12-31">31/12</time></span></span>
+            </span>
+            <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <ul class="actions">
+      <li data-intro>
+        <a class="btn" href="https://jotape-exp.vercel.app/" data-link="site" data-track target="_blank" rel="noopener">
+          <span class="btn__icon" aria-hidden="true"><span class="btn__mark"><i>j</i><i>x</i></span></span>
+          <span class="btn__body">
+            <span class="btn__label">Site</span>
+            <span class="btn__note">matemática e física em movimento</span>
+          </span>
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+          <span class="sr-only">(abre em nova aba)</span>
+        </a>
+      </li>
+    </ul>
+
+    <section class="toc-wrap" aria-labelledby="aulas">
+      <div class="toc-head">
+        <h2 class="eyebrow" id="aulas" data-intro>aulas</h2>
+        <div class="rule" aria-hidden="true" data-intro></div>
+      </div>
+      <p class="section-lead" data-intro>Três prévias do acervo. Os reels estão no <a class="inline-link" href="https://www.instagram.com/jotape.exp/" data-link="instagram" target="_blank" rel="noopener">Instagram<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+      <ol class="toc">
+        <li data-intro>
+          <a class="toc__link" href="https://jotape-exp.vercel.app/acervo/lancamento-obliquo" data-link="aula-lancamento" data-track target="_blank" rel="noopener">
+            <span class="toc__num" aria-hidden="true">01</span>
+            <span>
+              <span class="toc__line"><span class="toc__title">Dois movimentos. Uma trajetória.</span><span class="toc__leader" aria-hidden="true"></span><svg class="toc__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
+              <span class="toc__note">experimento 001 · a parábola do lançamento</span>
+            </span>
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
+        </li>
+        <li data-intro>
+          <a class="toc__link" href="https://jotape-exp.vercel.app/acervo/seno-e-cosseno" data-link="aula-seno" data-track target="_blank" rel="noopener">
+            <span class="toc__num" aria-hidden="true">02</span>
+            <span>
+              <span class="toc__line"><span class="toc__title">Seno e cosseno são coordenadas.</span><span class="toc__leader" aria-hidden="true"></span><svg class="toc__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
+              <span class="toc__note">experimento 007 · o círculo e a onda</span>
+            </span>
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
+        </li>
+        <li data-intro>
+          <a class="toc__link" href="https://jotape-exp.vercel.app/acervo/linguagem-matematica" data-link="aula" data-track target="_blank" rel="noopener">
+            <span class="toc__num" aria-hidden="true">03</span>
+            <span>
+              <span class="toc__line"><span class="toc__title">Antes da conta, leia os símbolos.</span><span class="toc__leader" aria-hidden="true"></span><svg class="toc__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
+              <span class="toc__note">experimento 013 · o teaser do livro</span>
+            </span>
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
     <section class="toc-wrap" aria-labelledby="sumario">
       <div class="toc-head">
         <h2 class="eyebrow" id="sumario" data-intro>sumário</h2>
@@ -674,7 +1009,7 @@
       </div>
       <ol class="toc">
         <li data-intro>
-          <a class="toc__link" href="https://jotape-exp.vercel.app/livros" data-link="livro" target="_blank" rel="noopener">
+          <a class="toc__link" href="https://jotape-exp.vercel.app/livros" data-link="livro" data-track target="_blank" rel="noopener">
             <span class="toc__num" aria-hidden="true">1</span>
             <span>
               <span class="toc__line"><span class="toc__title">O livro</span><span class="toc__leader" aria-hidden="true"></span><svg class="toc__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
@@ -684,18 +1019,8 @@
           </a>
         </li>
         <li data-intro>
-          <a class="toc__link" href="https://jotape-exp.vercel.app/acervo/linguagem-matematica" data-link="aula" target="_blank" rel="noopener">
+          <a class="toc__link" href="https://jotape-exp.vercel.app/materiais/leitura-matematica" data-link="kit" data-track target="_blank" rel="noopener">
             <span class="toc__num" aria-hidden="true">2</span>
-            <span>
-              <span class="toc__line"><span class="toc__title">Antes da conta, leia os símbolos</span><span class="toc__leader" aria-hidden="true"></span><svg class="toc__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
-              <span class="toc__note">aula animada do acervo</span>
-            </span>
-            <span class="sr-only">(abre em nova aba)</span>
-          </a>
-        </li>
-        <li data-intro>
-          <a class="toc__link" href="https://jotape-exp.vercel.app/materiais/leitura-matematica" data-link="kit" target="_blank" rel="noopener">
-            <span class="toc__num" aria-hidden="true">3</span>
             <span>
               <span class="toc__line"><span class="toc__title">Kit de aula: leitura matemática</span><span class="toc__leader" aria-hidden="true"></span><svg class="toc__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
               <span class="toc__note">para professores · roteiro de 50 minutos</span>
@@ -704,8 +1029,8 @@
           </a>
         </li>
         <li data-intro>
-          <a class="toc__link" href="https://jotape-exp.vercel.app/laboratorio" data-link="laboratorio" target="_blank" rel="noopener">
-            <span class="toc__num" aria-hidden="true">4</span>
+          <a class="toc__link" href="https://jotape-exp.vercel.app/laboratorio" data-link="laboratorio" data-track target="_blank" rel="noopener">
+            <span class="toc__num" aria-hidden="true">3</span>
             <span>
               <span class="toc__line"><span class="toc__title">Laboratório</span><span class="toc__leader" aria-hidden="true"></span><svg class="toc__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
               <span class="toc__note">mude uma variável e veja a ideia mudar</span>
@@ -714,7 +1039,17 @@
           </a>
         </li>
         <li data-intro>
-          <a class="toc__link" href="https://uiclap.bio/jotape.exp" data-link="uiclap" target="_blank" rel="noopener">
+          <a class="toc__link" href="https://jotape-exp.vercel.app/clube" data-link="clube" data-track target="_blank" rel="noopener">
+            <span class="toc__num" aria-hidden="true">4</span>
+            <span>
+              <span class="toc__line"><span class="toc__title">Clube</span><span class="toc__leader" aria-hidden="true"></span><svg class="toc__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
+              <span class="toc__note">vídeo, código e LaTeX · R$ 15 por mês</span>
+            </span>
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
+        </li>
+        <li data-intro>
+          <a class="toc__link" href="https://uiclap.bio/jotape.exp" data-link="uiclap" data-track target="_blank" rel="noopener">
             <span class="toc__num" aria-hidden="true">5</span>
             <span>
               <span class="toc__line"><span class="toc__title">João Pedro na UICLAP</span><span class="toc__leader" aria-hidden="true"></span><svg class="toc__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
@@ -772,6 +1107,112 @@
   </footer>
 </div>
 
+<script>
+  /* Copia JOTAPE_PROMO para o texto visível. O HTML já diz o mesmo, então
+     não há flash; editar o objeto basta para quem tem JavaScript. */
+  (function () {
+    var promo = window.JOTAPE_PROMO || {};
+    function all(sel) { return document.querySelectorAll(sel); }
+    function fill(sel, value) {
+      if (!value) return;
+      var nodes = all(sel);
+      for (var i = 0; i < nodes.length; i++) nodes[i].textContent = value;
+    }
+    fill("[data-price='shelf']", promo.shelfPrice);
+    fill("[data-price='ebook']", promo.ebookPrice);
+    if (document.documentElement.classList.contains("promo-ended")) return;
+
+    fill("[data-promo-from]", promo.shelfPrice);
+    fill("[data-promo-to]", promo.promoPrice);
+
+    var end = new Date(promo.endsAt);
+    if (!isNaN(end.getTime())) {
+      var label = "";
+      var isoDay = "";
+      try {
+        label = new Intl.DateTimeFormat("pt-BR", {
+          timeZone: "America/Sao_Paulo",
+          day: "2-digit",
+          month: "2-digit"
+        }).format(end);
+        isoDay = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "America/Sao_Paulo",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(end);
+      } catch (e) {}
+      if (label) fill("[data-promo-date]", label);
+      if (isoDay) {
+        var times = all("time[data-promo-date]");
+        for (var t = 0; t < times.length; t++) times[t].setAttribute("datetime", isoDay);
+      }
+    }
+
+    if (!promo.promoPrice) {
+      var priced = all("[data-promo-prices]");
+      for (var p = 0; p < priced.length; p++) priced[p].hidden = true;
+      var plain = all("[data-promo-noprice]");
+      for (var n = 0; n < plain.length; n++) plain[n].hidden = false;
+      var mentions = all("[data-promo-price-mention]");
+      for (var m = 0; m < mentions.length; m++) mentions[m].hidden = true;
+    }
+
+    var code = (promo.couponCode || "").replace(/^\s+|\s+$/g, "");
+    if (code) {
+      var rows = all("[data-promo-code]");
+      for (var c = 0; c < rows.length; c++) {
+        rows[c].hidden = false;
+        var slot = rows[c].querySelector("[data-promo-code-value]");
+        if (slot) slot.textContent = code;
+      }
+    }
+  })();
+</script>
+<script>
+  /* Origem do clique. ?ref=reddit ou o referrer reddit.com viram utm_source=reddit
+     nos links com data-track. O convite do WhatsApp fica de fora. */
+  (function () {
+    var params = null;
+    try { params = new URLSearchParams(window.location.search); } catch (e) {}
+
+    function slug(value) {
+      var v = (value || "").replace(/^\s+|\s+$/g, "").toLowerCase();
+      return /^[a-z0-9_-]{1,40}$/.test(v) ? v : "";
+    }
+
+    var source = params ? slug(params.get("ref") || params.get("utm_source")) : "";
+    if (!source && document.referrer) {
+      try {
+        var host = new URL(document.referrer).hostname.toLowerCase();
+        if (/(^|\.)reddit\.com$/.test(host) || host === "redd.it") source = "reddit";
+        else if (/(^|\.)instagram\.com$/.test(host)) source = "instagram";
+        else if (host === "t.co" || /(^|\.)x\.com$/.test(host) || /(^|\.)twitter\.com$/.test(host)) source = "x";
+        else if (host.indexOf("tiktok.") !== -1) source = "tiktok";
+        else if (host.indexOf("youtube.") !== -1 || host === "youtu.be") source = "youtube";
+        else if (host.indexOf("whatsapp.") !== -1 || host === "wa.me") source = "whatsapp";
+      } catch (e2) {}
+    }
+    if (!source) source = "bio";
+
+    var medium = params ? slug(params.get("utm_medium")) : "";
+    if (!medium) medium = "bio";
+
+    var links = document.querySelectorAll("a[data-track]");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      try {
+        var url = new URL(a.getAttribute("href"), window.location.href);
+        url.searchParams.set("utm_source", source);
+        url.searchParams.set("utm_medium", medium);
+        url.searchParams.set("utm_campaign", "ler-antes");
+        url.searchParams.set("utm_content", a.getAttribute("data-link") || "link");
+        url.searchParams.set("ref", source);
+        a.href = url.toString();
+      } catch (e3) {}
+    }
+  })();
+</script>
 <script>
   /* Leitura da figura. Funciona mesmo sem o GSAP. */
   (function () {
@@ -839,6 +1280,7 @@
 
       tl.set('[data-intro]', { visibility: 'visible' }, 0)
         .fromTo('.glow', { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: 2.2, ease: 'sine.out' }, 0)
+        .fromTo('.field', { opacity: 0 }, { opacity: 1, duration: 2.2, ease: 'sine.out' }, 0)
 
         // A figura se constrói como uma prova sem palavras: contorno, a², 2ab, b².
         .fromTo(edges, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .9, stagger: .07, ease: 'power2.inOut' }, .05)
@@ -865,10 +1307,13 @@
           { clipPath: 'inset(0% 100% 0% 0%)', opacity: .001 },
           { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: .85, stagger: .32, ease: 'power2.inOut' }, .7)
 
-        // Links: botões, régua do sumário e entradas com reticências.
-        .fromTo('.launch', { opacity: 0 }, { opacity: 1, duration: .6 }, .55)
+        // Links: faixa, botões, capa, régua e entradas com reticências.
+        .fromTo('.launch', { opacity: 0 }, { opacity: 1, duration: .6 }, .5)
+        .fromTo('.promo__lead, .promo__go', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .7 }, .58)
+        .fromTo('.book__coverlink', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .8 }, .7)
+        .fromTo('.book__copy', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .7 }, .76)
         .fromTo('.actions > li', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .8, stagger: .09 }, .6)
-        .fromTo('.toc-head .eyebrow', { opacity: 0 }, { opacity: 1, duration: .6, stagger: .15 }, .9)
+        .fromTo('.toc-head .eyebrow, .section-lead', { opacity: 0 }, { opacity: 1, duration: .6, stagger: .08 }, .9)
         .fromTo('.rule', { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'power2.inOut' }, .9)
         .fromTo('.toc > li', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .6, stagger: .06 }, 1)
         .fromTo('.toc__leader', { scaleX: 0 }, { scaleX: 1, duration: .8, stagger: .06, ease: 'power2.out' }, 1.1)
