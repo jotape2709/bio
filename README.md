@@ -31,7 +31,7 @@ do botão; o atributo `data-link` só identifica qual botão é qual:
 | capa, livro | Página do livro no site (capa e sumário)  |
 | site        | Site jotape.exp (www.jotapeexp.com.br)    |
 | materiais, materiais-todos | Página de materiais gratuitos do site |
-| material-trigonometria, material-cinematica, material-formulas | PDFs gratuitos em destaque (link direto) |
+| material-trigonometria, material-logaritmo, material-equacoes | PDFs gratuitos em destaque (link direto) |
 | uiclap      | Perfil do autor na UICLAP                 |
 | tiktok      | TikTok (@jotape.qed), seção "nas redes"   |
 | youtube     | YouTube Shorts (@jotape-exp)              |
